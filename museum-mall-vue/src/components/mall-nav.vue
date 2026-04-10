@@ -6,7 +6,8 @@
         </div>
 
         <div class="nav-box">
-            <a-menu v-model:selectedKeys="current" mode="horizontal" :items="items" />
+            <a-menu v-model:selectedKeys="current" mode="horizontal" :items="items" 
+            @click="handleMenuClick"/>
         </div>
 
         <div class="nav-notice">
