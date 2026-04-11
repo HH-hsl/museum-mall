@@ -14,7 +14,7 @@
             <div v-if="true" class="nav-user">
                 <a-dropdown>
                     <div class="user-info">
-                        <a-avatar size="32" src="../assets/imgs/头像.png" />
+                        <a-avatar size="32" :src="avatarImage" />
                         <span class="user-name">username</span>
                     </div>
                     <template #overlay>
@@ -48,7 +48,7 @@
 import { h, ref,watch} from 'vue';
 import { useRouter } from 'vue-router';
 import { HomeOutlined, ShoppingOutlined, BankOutlined, UserOutlined, ShoppingCartOutlined, SettingOutlined } from '@ant-design/icons-vue';
-
+import avatarImage from '@/assets/imgs/头像.png';
 
 
 const router = useRouter();

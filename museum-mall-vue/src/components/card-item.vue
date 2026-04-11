@@ -1,25 +1,29 @@
 <template>
-    <div class="card-layout container">
+    <div class="card-layout container fff-5">
         <div class="card-header">
             <div class="card-header-seac">
                 <h2>{{ title }}</h2>
                 <span class="card-header-desc">{{ description }}</span>
             </div>
             <div class="card-header-more">
-                <span @click="handleMore">
-                    查询更多
-                    <RightOutlined />
-                </span>
+                <p >
+                    <a-button type="link" @click="handleMore">查询更多</a-button>
+                    <RightOutlined style="color: #999;font-size: 16px;"/>
+                </p>
             </div>
         </div>
 
         <div class="card-content">
-            <a-card hoverable style="width: 220px" v-for="i in 5" :key="i">
+            <a-card hoverable  style="width: 220px" 
+                v-for="(item, index) in products" 
+                :key="item.id || index"
+                @click="handleCardClick(item)"
+            >
                 <template #cover>
-                    <img alt="example" src="../assets/imgs/00.jpg" />
+                    <img alt="图片出错 " :src="item.img"  />
                 </template>
-                <a-card-meta title="这是很长很长的产品平常">
-                    <template #description>￥ 90.99</template>
+                <a-card-meta :title="item.productName">
+                    <template #description>￥ {{ item.price }}</template>
                 </a-card-meta>
             </a-card>
         </div>
@@ -46,10 +50,14 @@ const props = defineProps({
     }
 });
 
-const emit = defineEmits(['more']);
+const emit = defineEmits(['more','cardClick']);
 
 const handleMore = () => {
     emit('more');
+};
+
+const handleCardClick = (item) => {
+    emit('cardClick', item);
 };
 </script>
 
@@ -58,8 +66,6 @@ const handleMore = () => {
 .card-layout{
     width: 100%;
     height: 400px;
-    background-color: #fff;
-    border-radius: 5px;
     margin-top: 20px;
     padding: 20px;
     overflow: hidden;
@@ -77,6 +83,10 @@ const handleMore = () => {
             gap: 20px;
             h2{
                 font-weight: 700;
+                color: transparent;
+                background: linear-gradient(to right, #ffb84f, #d73927);
+                -webkit-background-clip: text;
+                background-clip: text;;
             }
             .card-header-desc{
                 line-height: 48px;
@@ -87,6 +97,25 @@ const handleMore = () => {
         }
         .card-header-more{
             color: #666;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            :deep(.ant-btn){
+                padding: 2px 5px ;
+
+            }
+
+            :deep(.ant-btn-link){
+                color: #666;
+            }
+
+            :deep(.ant-btn-link:not(:disabled):hover){
+                color: #999;
+            }
+
+            
         }
 
     }
@@ -95,6 +124,12 @@ const handleMore = () => {
         display: flex;
         justify-content: space-around;
         gap: 20px;
+
+        :deep(.ant-card-meta-description){
+            color: rgb(255 0 0);
+            font-size: 18px;
+            font-weight: 600;
+        }
     }
     
 }

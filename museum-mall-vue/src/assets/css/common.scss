@@ -113,10 +113,6 @@ ul {
     clear: both;
 }
 
-// reset element
-.el-breadcrumb__inner.is-link {
-    font-weight: 400 !important;
-}
 
 
 // flex布局
@@ -131,6 +127,10 @@ ul {
     min-width: 280px;
 }
 
-.border-1 {
-    border: 1px solid pink;
+
+// 白色背景，圆角5
+.fff-5 {
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
