@@ -132,5 +132,17 @@ ul {
 .fff-5 {
     background: #fff;
     border-radius: 5px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
 }
+
+/* .page-red {
+    :deep(.ant-pagination) {
+        .ant-pagination-item-active {
+            border-color: #c82a14;
+
+            a {
+                color: #c82a14;
+            }
+        }
+    }
+} */

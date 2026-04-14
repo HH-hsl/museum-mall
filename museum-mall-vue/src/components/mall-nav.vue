@@ -18,7 +18,7 @@
                         <span class="user-name">username</span>
                     </div>
                     <template #overlay>
-                        <a-menu>
+                        <a-menu @click="handleUserMenuClick">
                             <a-menu-item key="profile">个人资料</a-menu-item>
                             <a-menu-item key="orders">我的订单</a-menu-item>
                             <a-menu-item key="favorites">我的收藏</a-menu-item>
@@ -83,6 +83,33 @@ const items = [
         icon: () => h(UserOutlined)
     }
 ];
+const handleUserMenuClick = ({ key }) => {
+    // 根据菜单项进行路由跳转
+    const routeMap = {
+        profile: '/front/userInfo/profile',
+        orders: '/front/userInfo/orders',
+        favorites: '/front/userInfo/favorites',
+        logout: '/front/login'
+    };
+    
+    if (routeMap[key]) {
+        if (key === 'logout') {
+            // 处理退出登录逻辑
+            console.log('退出登录');
+            // 这里可以添加清除用户信息的逻辑
+            // localStorage.removeItem('userInfo');
+            // 然后跳转到登录页
+            router.push(routeMap[key]);
+        } else {
+            router.push(routeMap[key]);
+        }
+    }
+};
+
+// 处理设置按钮点击
+const handleSettings = () => {
+    router.push('/front/userInfo/settings');
+};
 
 
 // 菜单点击事件处理
@@ -95,7 +122,7 @@ const handleMenuClick = ({ key }) => {
         products: '/front/userProduct',
         museums: '/front/userMuse',
         cart: '/front/userCart',
-        user: '/front/userCenter'
+        user: '/front/userInfo'
     };
     
     if (routeMap[key]) {
